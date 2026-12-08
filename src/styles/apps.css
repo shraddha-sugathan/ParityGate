@@ -4862,3 +4862,512 @@ html[data-theme='light'] .bench-note {
 .line-cost {
   stroke: var(--amber-sem);
 }
+
+
+/* Readability guardrails: keep supporting copy legible on both themes. */
+.workflow-list button:hover .wf-main strong,
+.workflow-list button:hover .wf-body,
+.workflow-list button:hover .wf-meta,
+.workflow-list button:hover .wf-go {
+  color: var(--ink);
+}
+html[data-theme='dark'] .workflow-list button:hover .wf-main strong,
+html[data-theme='dark'] .workflow-list button:hover .wf-body,
+html[data-theme='dark'] .workflow-list button:hover .wf-meta,
+html[data-theme='dark'] .workflow-list button:hover .wf-go {
+  color: var(--ink);
+}
+html[data-theme='dark'] .workflow-list button:hover {
+  background: var(--paper-2);
+}
+html[data-theme='dark'] .flow-card,
+html[data-theme='dark'] .phase-card {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+html[data-theme='dark'] .flow-card h3,
+html[data-theme='dark'] .phase-card h3,
+html[data-theme='dark'] .flow-card li,
+html[data-theme='dark'] .phase-card li {
+  color: var(--ink);
+}
+
+/* ===================== DARK MODE CONTRAST FIX =====================
+   Keep every application sub-screen readable without changing light mode.
+   Signal red remains the primary highlight colour. */
+html[data-theme='dark'] .window .surface,
+html[data-theme='dark'] .window .surface-pad {
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .window .surface :where(
+  h1, h2, h3, h4, p, li, label, dt, dd, th, td,
+  .field-label, .mono-label, .eyebrow, .section-title,
+  .panel-title, .stat-label, .stat-value, .showing,
+  .wf-main, .wf-body, .wf-meta, .panel-note, .rail-note,
+  .surface-lede, .bench-note, .gate-copy, .editor-state,
+  .conn-card strong, .conn-card p, .conn-mode,
+  .appearance-block, .wp-name, .wp-card em
+) {
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .window .surface :where(
+  .panel, .rail-card, .stat, .bench-table, .data-table,
+  .audit-table, .test-table, .gate-card-body, .defect-panel,
+  .change-card, .banner, .roi-strip, .prov-card, .rail-gate,
+  .conn-card, .secret-field, .dropzone, .editor-pane,
+  .appearance-block, .wp-card, .flow-card, .phase-card
+) {
+  background-color: var(--paper-2);
+  border-color: var(--rule-dark);
+}
+
+/* Preserve semantic/highlight colours rather than flattening them to white. */
+html[data-theme='dark'] .window .surface :where(
+  .red, .text-red, .is-red, .eyebrow-red, .panel-tag,
+  .status-red, .gate-blocked, .wf-go, .chip-red
+) {
+  color: var(--red) !important;
+}
+html[data-theme='dark'] .window .surface :where(.btn-red, .is-danger) {
+  color: #ffffff !important;
+}
+
+/* The selected Dark/Light control must remain legible in either theme. */
+html[data-theme='dark'] .seg-control {
+  background: #202027;
+  border-color: #45454e;
+}
+html[data-theme='dark'] .seg-control button {
+  color: #e9e9e4;
+  border-right-color: #45454e;
+}
+html[data-theme='dark'] .seg-control button:hover {
+  background: #303039;
+  color: #ffffff;
+}
+html[data-theme='dark'] .seg-control button.is-active {
+  background: var(--red);
+  color: #ffffff !important;
+}
+html[data-theme='dark'] .mb-theme {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Catch fixed light-theme text colours used by individual app sub-screens. */
+html[data-theme='dark'] .window .surface :is(
+  h1, h2, h3, h4, p, span, strong, em, li, label, dt, dd,
+  th, td, small, a, button
+):not(.terminal):not(.terminal *):not(.code-block):not(.code-block *) {
+  color: var(--ink) !important;
+}
+html[data-theme='dark'] .window .surface :is(
+  .red, .text-red, .is-red, .eyebrow-red, .panel-tag,
+  .status-red, .gate-blocked, .wf-go, .chip-red,
+  .btn-red, .btn-red *, .red *, [data-tone='red']
+) {
+  color: var(--red) !important;
+}
+html[data-theme='dark'] .window .surface :is(.btn-red, .btn-red *, .is-danger, .is-danger *) {
+  color: #ffffff !important;
+}
+html[data-theme='dark'] .window .surface :is(
+  .is-red, .tone-red, .gate-red, .text-red, .eyebrow.is-red,
+  .stat-value.tone-red, [data-tone='red']
+) {
+  color: var(--red) !important;
+}
+
+/* ================= DARK MODE: WORKSPACE COMPONENT SURFACES =================
+   The earlier contrast pass changed text colours but missed several controls
+   that still had hard-coded white backgrounds. Keep their surfaces dark too. */
+html[data-theme='dark'] .window .surface .toggle-row,
+html[data-theme='dark'] .window .surface .ps,
+html[data-theme='dark'] .window .surface .mini-history button,
+html[data-theme='dark'] .window .surface .ft-row,
+html[data-theme='dark'] .window .surface .ft-head {
+  background-color: var(--paper-2) !important;
+  color: var(--ink) !important;
+  border-color: var(--rule-dark) !important;
+}
+
+html[data-theme='dark'] .window .surface .toggle-row:hover,
+html[data-theme='dark'] .window .surface .mini-history button:hover,
+html[data-theme='dark'] .window .surface .ps:hover {
+  background-color: #24242a !important;
+}
+
+html[data-theme='dark'] .window .surface .toggle-label,
+html[data-theme='dark'] .window .surface .toggle-hint,
+html[data-theme='dark'] .window .surface .ps-copy strong,
+html[data-theme='dark'] .window .surface .ps-copy em,
+html[data-theme='dark'] .window .surface .ps-num,
+html[data-theme='dark'] .window .surface .ps-open,
+html[data-theme='dark'] .window .surface .ft-name,
+html[data-theme='dark'] .window .surface .ft-dim,
+html[data-theme='dark'] .window .surface .mini-history button,
+html[data-theme='dark'] .window .surface .mini-history strong {
+  color: var(--ink) !important;
+}
+
+html[data-theme='dark'] .window .surface .toggle-hint,
+html[data-theme='dark'] .window .surface .ps-copy em,
+html[data-theme='dark'] .window .surface .ft-head {
+  color: var(--ink-soft) !important;
+}
+
+html[data-theme='dark'] .window .surface .ps-state.step-done,
+html[data-theme='dark'] .window .surface .ft-status {
+  color: #65d69a !important;
+}
+html[data-theme='dark'] .window .surface .ps-state.step-active,
+html[data-theme='dark'] .window .surface .ps-open:hover {
+  color: var(--red) !important;
+}
+html[data-theme='dark'] .window .surface .ps-state.step-flagged {
+  color: #f5c56b !important;
+}
+html[data-theme='dark'] .window .surface .ps.step-active {
+  background-color: #2a1b1d !important;
+  box-shadow: inset 2px 0 0 var(--red);
+}
+
+/* Other repeated white card patterns used across application sub-screens. */
+html[data-theme='dark'] .window .surface :where(
+  .mini-card, .metric-card, .result-card, .candidate-card, .evidence-card,
+  .history-card, .event-card, .test-card, .check-card, .upload-card,
+  .module-card, .summary-card, .review-card, .source-card
+) {
+  background-color: var(--paper-2) !important;
+  border-color: var(--rule-dark) !important;
+  color: var(--ink) !important;
+}
+
+/* =====================================================================
+   PARITYGATE — APPLICATION-WIDE DARK THEME SURFACE + CONTRAST SYSTEM
+   Applies to every app window and shared panel. Light theme is untouched.
+   Keep signal-red actions/highlights and semantic status colours intact.
+   ===================================================================== */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --surface-base: #121214;
+  --surface-card: #1b1b20;
+  --surface-raised: #222228;
+  --surface-hover: #292930;
+  --surface-border: #3b3b44;
+  --text-primary: #f2f2ee;
+  --text-secondary: #c2c2bc;
+  --text-muted: #a4a4ad;
+}
+
+/* App-wide light cards, rows, tables, inputs and form controls. */
+html[data-theme='dark'] :is(
+  .window .surface .rail-warn,
+  .window .surface .rail-gate,
+  .window .surface .dropzone,
+  .window .surface .ps,
+  .window .surface .mini-history button,
+  .window .surface .logic-list button,
+  .window .surface .rule-list code,
+  .window .surface .panel-note code,
+  .window .surface .bench-note code,
+  .window .surface .dt-row,
+  .window .surface .banner,
+  .window .surface .test-stats .stat,
+  .window .surface .parity-stats .stat,
+  .window .surface .review-summary .stat,
+  .window .surface .log-stats .stat,
+  .window .surface .history-stats .stat,
+  .window .surface .bench-stats .stat,
+  .window .surface .tt-row,
+  .window .surface .tt-editor,
+  .window .surface .exec-panel,
+  .window .surface .exec-verdict,
+  .window .surface .pt-row,
+  .window .surface .record-vals > div,
+  .window .surface .contract-card,
+  .window .surface .budget-slot,
+  .window .surface .budget-note,
+  .window .surface .attempt-result,
+  .window .surface .version-list button,
+  .window .surface .version-live,
+  .window .surface .approval-stamp,
+  .window .surface .change-card,
+  .window .surface .dec-btn,
+  .window .surface .review-evidence code,
+  .window .surface .reject-confirm,
+  .window .surface .prov-card,
+  .window .surface .decision-log,
+  .window .surface .ht-head,
+  .window .surface .ht-row,
+  .window .surface .estate-card,
+  .window .surface .conn-card,
+  .window .surface .secret-field,
+  .window .surface .toggle-row,
+  .window .surface .ft-row,
+  .window .surface .ft-head,
+  .window .surface .mini-card,
+  .window .surface .metric-card,
+  .window .surface .result-card,
+  .window .surface .candidate-card,
+  .window .surface .evidence-card,
+  .window .surface .history-card,
+  .window .surface .event-card,
+  .window .surface .test-card,
+  .window .surface .check-card,
+  .window .surface .upload-card,
+  .window .surface .module-card,
+  .window .surface .summary-card,
+  .window .surface .review-card,
+  .window .surface .source-card,
+  .window .surface .panel,
+  .window .surface .rail-card,
+  .window .surface .stat,
+  .window .surface .data-table,
+  .window .surface .audit-table,
+  .window .surface .test-table,
+  .window .surface .bench-table,
+  .window .surface .gate-card-body,
+  .window .surface .defect-panel,
+  .window .surface .flow-card,
+  .window .surface .phase-card
+) {
+  background-color: var(--surface-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--surface-border) !important;
+}
+
+/* Tinted states remain distinguishable without becoming white/pale surfaces. */
+html[data-theme='dark'] :is(
+  .window .surface .dropzone:hover,
+  .window .surface .dropzone.is-drag,
+  .window .surface .logic-list button:hover,
+  .window .surface .dt-row:hover,
+  .window .surface .tt-row:hover,
+  .window .surface .pt-row:hover,
+  .window .surface .ht-row:hover,
+  .window .surface .change-card:hover,
+  .window .surface .mini-history button:hover,
+  .window .surface .ps:hover
+) {
+  background-color: var(--surface-hover) !important;
+}
+html[data-theme='dark'] :is(
+  .window .surface .dt-row.is-diff,
+  .window .surface .tt-row.is-critical,
+  .window .surface .exec-verdict.is-diff,
+  .window .surface .pt-row.is-diff,
+  .window .surface .record-vals > div.is-diff,
+  .window .surface .version-list button.is-active,
+  .window .surface .change-card.is-rejected,
+  .window .surface .reject-confirm
+) {
+  background-color: #2a1b1e !important;
+}
+html[data-theme='dark'] :is(
+  .window .surface .exec-verdict.is-match,
+  .window .surface .budget-slot.is-used,
+  .window .surface .attempt-result,
+  .window .surface .version-live,
+  .window .surface .change-card.is-accepted,
+  .window .surface .at-row.is-approval,
+  .window .surface .decision-log,
+  .window .surface .conn-card.is-live
+) {
+  background-color: #17251e !important;
+}
+html[data-theme='dark'] :is(
+  .window .surface .rail-warn,
+  .window .surface .banner-warn,
+  .window .surface .budget-note,
+  .window .surface .decision-log.is-pending
+) {
+  background-color: #292318 !important;
+}
+
+/* Shared form controls: avoid browser-default white inputs in dark mode. */
+html[data-theme='dark'] .window .surface :is(input, select, textarea, .field input, .field select, .field textarea, .test-form input, .test-form select, .tt-editor input, .tt-editor select) {
+  color: var(--text-primary) !important;
+  background-color: var(--surface-raised) !important;
+  border-color: var(--surface-border) !important;
+  color-scheme: dark;
+}
+html[data-theme='dark'] .window .surface :is(input, textarea)::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 1;
+}
+html[data-theme='dark'] .window .surface :is(input, select, textarea):disabled {
+  color: var(--text-muted) !important;
+  background-color: #19191e !important;
+}
+
+/* Ensure all ordinary copy in all application windows has readable contrast. */
+html[data-theme='dark'] .window .surface {
+  color: var(--text-primary);
+}
+html[data-theme='dark'] .window .surface :where(
+  h1, h2, h3, h4, h5, p, li, label, dt, dd, th, td, small,
+  span, strong, em, a, button, legend, summary, output,
+  .muted, .subtle, .hint, .help, .description, .caption,
+  .field-label, .mono-label, .eyebrow, .section-title,
+  .panel-title, .stat-label, .stat-value, .showing,
+  .wf-main, .wf-body, .wf-meta, .panel-note, .rail-note,
+  .surface-lede, .bench-note, .gate-copy, .editor-state
+) {
+  color: var(--text-primary) !important;
+}
+html[data-theme='dark'] .window .surface :where(
+  .muted, .subtle, .hint, .help, .description, .caption,
+  .toggle-hint, .ft-dim, .wf-meta, .panel-note, .rail-note,
+  .bench-note, .surface-lede, .field-hint
+) {
+  color: var(--text-secondary) !important;
+}
+
+/* Preserve red highlights, red navigation accents and red action buttons. */
+html[data-theme='dark'] .window .surface :where(
+  .red, .text-red, .is-red, .tone-red, .eyebrow-red, .panel-tag,
+  .status-red, .gate-blocked, .wf-go, .chip-red, [data-tone='red']
+) {
+  color: var(--red, #ef4444) !important;
+}
+html[data-theme='dark'] .window .surface :where(.btn-red, .btn-red *, .is-danger, .is-danger *) {
+  color: #ffffff !important;
+}
+html[data-theme='dark'] .window .surface :where(.btn-red, .is-danger) {
+  background-color: var(--red, #dc2626) !important;
+  border-color: var(--red, #dc2626) !important;
+}
+
+/* Shared panels outside the app-window surface (desktop panels and overlays). */
+html[data-theme='dark'] :is(.nc-card, .panel-h, .chip, .diff-card, .bench-stats > div, .gate-card) {
+  background-color: var(--surface-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--surface-border) !important;
+}
+html[data-theme='dark'] .window :is(.panel, .rail-card, .stat, .banner, .conn-card, .change-card) {
+  color: var(--text-primary);
+}
+
+
+/* =====================================================================
+   DARK MODE — FINAL APPLICATION-WIDE SURFACE NORMALIZATION
+   This intentionally targets the small status/control surfaces that were
+   missed by earlier screen-specific rules. Light mode is not affected.
+   ===================================================================== */
+html[data-theme='dark'] {
+  --paper: #121214;
+  --paper-2: #1b1b20;
+  --paper-3: #222228;
+  --rule: #35353d;
+  --rule-dark: #45454e;
+  --ink: #f2f2ee;
+  --ink-soft: #c2c2bc;
+  --grey: #a4a4ad;
+  --green-ink: #65d69a;
+  --amber-ink: #f5c56b;
+}
+
+/* Small badges, stamps, compact status boxes, and controls. */
+html[data-theme='dark'] .window .surface :is(
+  .big-gate, .gate-stamp, .chip, .demo-tag, .panel-tag,
+  .icon-btn, .seg-control, .seg-control button, .toggle-row,
+  .dz-icon, .dz-cta, .rail-gate, .secret-field, .dec-btn,
+  .link-btn, .link-arrow, .filter-label, .edge-badge,
+  .cb-seg, .wp-thumb, .wp-card, .gate-card, .diff-card,
+  .bench-stats > div, .record-vals > div, .roi-strip > div,
+  .approval-stamp, .version-list button, .version-live,
+  .budget-slot, .budget-note, .attempt-result,
+  .exec-panel, .exec-verdict, .contract-card,
+  .tt-editor, .tt-row, .dt-row, .pt-row, .ht-row,
+  .at-row, .estate-card, .prov-card, .decision-log,
+  .conn-card, .banner, .rail-warn, .dropzone,
+  .mini-history button, .logic-list button,
+  .rule-list code, .panel-note code, .bench-note code
+) {
+  background-color: var(--surface-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--surface-border) !important;
+}
+
+/* Make all compact status labels readable, including text nested in badges. */
+html[data-theme='dark'] .window .surface :is(
+  .big-gate, .gate-stamp, .chip, .demo-tag, .panel-tag,
+  .icon-btn, .seg-control, .seg-control button, .toggle-row,
+  .dz-icon, .dz-cta, .rail-gate, .secret-field, .dec-btn,
+  .link-btn, .link-arrow, .filter-label, .edge-badge,
+  .cb-seg, .wp-card, .gate-card, .diff-card,
+  .budget-slot, .budget-note, .attempt-result, .exec-verdict,
+  .contract-card, .approval-stamp, .version-live
+) :is(span, strong, em, small, b, i, svg) {
+  color: inherit;
+}
+
+/* Form controls and status/action buttons should never render as pale blocks. */
+html[data-theme='dark'] .window .surface :is(
+  button:not(.btn-red):not(.is-danger),
+  input, select, textarea
+) {
+  color: var(--text-primary);
+  border-color: var(--surface-border);
+}
+html[data-theme='dark'] .window .surface :is(
+  .big-gate, .gate-stamp, .chip, .demo-tag, .icon-btn,
+  .seg-control, .seg-control button, .toggle-row,
+  .dz-icon, .dz-cta, .rail-gate, .dec-btn,
+  .link-btn, .link-arrow, .filter-label, .edge-badge,
+  .cb-seg, .gate-card, .diff-card
+) {
+  box-shadow: none;
+}
+
+/* Preserve meaningful states and the ParityGate red signal. */
+html[data-theme='dark'] .window .surface :is(
+  .chip-red, .panel-tag, .gate-blocked, .wf-go,
+  .gate-tag, .diff-num, .is-red, .tone-red,
+  .status-red, [data-tone='red']
+),
+html[data-theme='dark'] .window .surface :is(
+  .chip-red, .panel-tag, .gate-blocked, .wf-go,
+  .gate-tag, .diff-num, .is-red, .tone-red,
+  .status-red, [data-tone='red']
+) * {
+  color: var(--red) !important;
+}
+html[data-theme='dark'] .window .surface :is(.btn-red, .btn-red *, .is-danger, .is-danger *) {
+  color: #fff !important;
+}
+html[data-theme='dark'] .window .surface :is(.btn-red, .is-danger) {
+  background-color: var(--red) !important;
+  border-color: var(--red) !important;
+}
+html[data-theme='dark'] .window .surface :is(
+  .chip-ok, .chip-live, .banner-ok, .is-approved,
+  .step-done, .is-live, .is-match, .is-accepted
+) {
+  background-color: #17251e !important;
+}
+html[data-theme='dark'] .window .surface :is(
+  .chip-warn, .banner-warn, .rail-warn, .budget-note,
+  .is-pending, .step-flagged
+) {
+  background-color: #292318 !important;
+}
+html[data-theme='dark'] .window .surface :is(
+  .chip-err, .chip-red, .banner-error, .banner-danger,
+  .is-rejected, .is-diff, .is-critical
+) {
+  background-color: #2a1b1e !important;
+}
+
+/* Hover states stay dark instead of flashing to the light-theme paper colour. */
+html[data-theme='dark'] .window .surface :is(
+  .workflow-list button:hover, .gate-card:hover, .diff-card:hover,
+  .logic-list button:hover, .mini-history button:hover,
+  .data-table .dt-row.is-button:hover, .cb-seg:hover
+) {
+  background-color: var(--surface-hover) !important;
+}

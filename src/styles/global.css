@@ -1232,7 +1232,7 @@ pre {
   overflow-y: auto;
   overflow-x: hidden;
   background: var(--paper);
-  animation: surfaceIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: none;
   scrollbar-width: thin;
   scrollbar-color: #bebeb7 transparent;
 }

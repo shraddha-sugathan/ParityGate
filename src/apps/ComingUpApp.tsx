@@ -8,7 +8,7 @@ const PHASES = [
     title: 'Live MVP',
     tone: 'cobalt',
     status: 'IN BUILD',
-    body: 'Fixed-width batch COBOL to typed Python, verified end to end.',
+    body: 'Current working conversion: COBOL to Python, with output verification. This is the only conversion path implemented today.',
     points: [
       'COMP-3 packed decimal → Decimal',
       'Docker GnuCOBOL verification runner',
@@ -21,12 +21,12 @@ const PHASES = [
     title: 'Near-Term',
     tone: 'violet',
     status: 'DESIGNED',
-    body: 'Stateful legacy surfaces beyond flat files.',
+    body: 'Broaden conversion support for CLI, RCG, and older Java applications, with modern targets such as C++ and Python.',
     points: [
-      'Embedded DB2 SQL emulation',
-      'VSAM indexed file state emulation',
-      'CICS transaction stubs',
-      'Automated PIC boundary test generation',
+      'CLI and RCG legacy application conversion',
+      'Older Java application modernization',
+      'Additional target languages such as C++ and Python',
+      'Parity and regression checks for each supported path',
     ],
   },
   {
@@ -34,12 +34,12 @@ const PHASES = [
     title: 'Enterprise Scale',
     tone: 'emerald',
     status: 'PLANNED',
-    body: 'Multi-target output for estate-wide modernization.',
+    body: 'Expand language coverage and verification for larger, mixed-language legacy estates.',
     points: [
-      'Java Spring Batch codegen',
-      'Go codegen for services',
-      'Inline VS Code parity extension',
-      'Air-gapped on-prem LLM deployment',
+      'More source and target language combinations',
+      'Broader enterprise modernization workflows',
+      'IDE-integrated parity and review tools',
+      'Deployment options for controlled enterprise environments',
     ],
   },
 ];
@@ -53,7 +53,9 @@ export default function ComingUpApp() {
           <Eyebrow red>ROADMAP · THREE PHASES</Eyebrow>
           <h1>From one batch module to an estate.</h1>
           <p className="surface-lede">
-            Each phase keeps the same contract: execute both sides, compare bytes, require a human.
+            The longer-term goal is to convert CLI, RCG, and older Java systems into modern languages
+            such as C++ or Python. At present, only the COBOL-to-Python path is implemented; the other
+            conversions are planned, not available yet.
           </p>
         </div>
         <div className="surface-head-side">
@@ -64,7 +66,7 @@ export default function ComingUpApp() {
       </header>
 
       <section className="block">
-        <SectionHead title="Phases" right={<span className="showing">MVP → NEAR-TERM → ENTERPRISE</span>} />
+        <SectionHead title="Conversion roadmap" right={<span className="showing">CURRENT → NEXT → FUTURE</span>} />
         <div className="phase-grid">
           {PHASES.map((phase) => (
             <article className={`phase-card accent-${phase.tone}`} key={phase.id}>
@@ -89,10 +91,10 @@ export default function ComingUpApp() {
       <section className="block">
         <div className="roadmap-foot">
           <p>
-            <Glyph name="warn" size={12} /> Phase 2 and 3 are planned scope, not delivered features.
+            <Glyph name="warn" size={12} /> Only COBOL → Python is currently implemented. CLI, RCG, older Java, C++, and other language paths are future scope.
           </p>
           <button className="link-arrow" onClick={() => openApp('about')}>
-            About the team <Glyph name="arrow" size={13} />
+            About the problem <Glyph name="arrow" size={13} />
           </button>
         </div>
       </section>

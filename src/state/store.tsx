@@ -274,11 +274,12 @@ const spawnGeometry = (index: number) => {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   if (vw < 760) return { x: 8, y: 44, w: vw - 16, h: vh - 140 };
-  const w = Math.min(1180, vw - 96);
+  // Keep the desktop's left-side shortcuts visible; place app windows on the right.
+  const w = Math.min(1180, vw - 280);
   const h = Math.max(420, Math.min(vh - 148, 820));
-  const x = Math.round((vw - w) / 2) + (index % 4) * 24;
-  const y = 48 + (index % 4) * 20;
-  return { x: Math.max(12, x), y, w, h };
+  const x = Math.max(190, vw - w - 36) + (index % 3) * 14;
+  const y = 48 + (index % 3) * 14;
+  return { x: Math.min(x, vw - w - 12), y, w, h };
 };
 
 const initialAppearance = loadAppearance();
