@@ -56,6 +56,14 @@ export function validateMailConfig() {
     };
   }
 
+  // HTTPS email API (works where outbound SMTP ports are blocked, e.g. Render free tier).
+  if (String(process.env.BREVO_API_KEY || '').trim()) {
+    if (!sender || !EMAIL_RE.test(sender)) issues.push('GMAIL_SENDER_EMAIL must be a valid address verified as a sender in Brevo.');
+    return issues.length
+      ? { configured: false, mode: 'misconfigured', status: 'misconfigured', issues }
+      : { configured: true, mode: 'brevo_api', status: 'configured', issues: [] };
+  }
+
   const hasAnyGmail = Boolean(sender || appPassword || clientId || clientSecret || refreshToken);
   if (!hasAnyGmail) {
     return { configured: false, mode: 'unconfigured', status: 'unconfigured', issues: ['Gmail credentials are not configured.'] };
@@ -100,6 +108,53 @@ function transportSignature() {
   return `${state.mode}:${config.gmailSenderEmail}:${config.emailSmtpTimeoutMs}:${Boolean(config.gmailAppPassword)}`;
 }
 
+/** Minimal nodemailer-compatible transport that sends through Brevo's HTTPS API. */
+function brevoTransport() {
+  const base = process.env.BREVO_API_URL || 'https://api.brevo.com/v3';
+  const headers = () => ({ 'api-key': String(process.env.BREVO_API_KEY).trim(), 'content-type': 'application/json', accept: 'application/json' });
+  const fail = (status, body) => {
+    const error = new Error(`Brevo API ${status}: ${String(body).slice(0, 200)}`);
+    if (status === 401 || status === 403) error.code = 'EAUTH';
+    else if (status === 429) error.responseCode = 421;
+    else if (status >= 500) error.responseCode = 450;
+    else error.responseCode = 550;
+    return error;
+  };
+  const call = async (path, init) => {
+    let response;
+    try {
+      response = await fetch(`${base}${path}`, { ...init, headers: headers(), signal: AbortSignal.timeout(config.emailSmtpTimeoutMs) });
+    } catch (cause) {
+      const error = new Error('Brevo API unreachable');
+      error.code = 'ETIMEDOUT';
+      throw error;
+    }
+    const text = await response.text();
+    if (!response.ok) throw fail(response.status, text);
+    try { return JSON.parse(text); } catch { return {}; }
+  };
+  return {
+    async sendMail({ to, subject, text, html }) {
+      const result = await call('/smtp/email', {
+        method: 'POST',
+        body: JSON.stringify({
+          sender: { name: config.gmailFromName.replace(/["\r\n<>]/g, '').trim() || 'Parity', email: config.gmailSenderEmail },
+          to: [{ email: to }],
+          subject,
+          textContent: text,
+          ...(html ? { htmlContent: html } : {}),
+        }),
+      });
+      return { messageId: result.messageId || 'brevo' };
+    },
+    async verify() {
+      await call('/account', { method: 'GET' });
+      return true;
+    },
+    close() {},
+  };
+}
+
 function getTransporter() {
   const validation = validateMailConfig();
   if (!validation.configured) {
@@ -109,6 +164,10 @@ function getTransporter() {
       'Email delivery is not configured on the server. Contact an administrator.',
       code,
     );
+  }
+
+  if (validation.mode === 'brevo_api') {
+    return { transporter: brevoTransport(), mode: validation.mode };
   }
 
   const sig = transportSignature();
