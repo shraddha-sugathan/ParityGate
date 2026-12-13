@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.DS_Store
+*.log
+
+backend/.env
+backend/storage/
+
+paritygate-data/
+paritygate-data-local/
+paritygate-data/*/quarantine/
