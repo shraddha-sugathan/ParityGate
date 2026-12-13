@@ -1,0 +1,78 @@
+services:
+  database:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: parity_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: paritygate
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U parity_owner -d paritygate']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  migrate:
+    build: .
+    restart: 'no'
+    depends_on:
+      database:
+        condition: service_healthy
+    command: ['npm', 'run', 'db:init']
+    environment:
+      DATABASE_URL: postgres://parity_app:${PARITY_APP_DB_PASSWORD:?set PARITY_APP_DB_PASSWORD}@database:5432/paritygate
+      MIGRATION_DATABASE_URL: postgres://parity_owner:${POSTGRES_PASSWORD}@database:5432/paritygate
+      PARITY_APP_DB_PASSWORD: ${PARITY_APP_DB_PASSWORD}
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: production
+      PORT: '8787'
+      HOST: 0.0.0.0
+      # The app role is created by `npm run db:init`; it is not a superuser.
+      DATABASE_URL: postgres://parity_app:${PARITY_APP_DB_PASSWORD:?set PARITY_APP_DB_PASSWORD}@database:5432/paritygate
+      MIGRATION_DATABASE_URL: postgres://parity_owner:${POSTGRES_PASSWORD}@database:5432/paritygate
+      PARITY_APP_DB_PASSWORD: ${PARITY_APP_DB_PASSWORD}
+      PARITYGATE_DATA_DIR: /data
+      COOKIE_SECURE: '1'
+      ENFORCE_HTTPS: '1'
+      TRUST_PROXY: '1'
+      RATE_LIMIT_STORE: ${RATE_LIMIT_STORE:-postgres}
+      APP_ORIGIN: ${APP_ORIGIN:-https://parity.example}
+      APP_BASE_URL: ${APP_BASE_URL:-https://parity.example}
+      GMAIL_SENDER_EMAIL: ${GMAIL_SENDER_EMAIL:-}
+      GMAIL_APP_PASSWORD: ${GMAIL_APP_PASSWORD:-}
+      GMAIL_FROM_NAME: ${GMAIL_FROM_NAME:-Parity}
+      EMAIL_VERIFICATION_TOKEN_EXPIRY_MINUTES: ${EMAIL_VERIFICATION_TOKEN_EXPIRY_MINUTES:-30}
+      PASSWORD_RESET_TOKEN_EXPIRY_MINUTES: ${PASSWORD_RESET_TOKEN_EXPIRY_MINUTES:-30}
+      EMAIL_RESEND_COOLDOWN_SECONDS: ${EMAIL_RESEND_COOLDOWN_SECONDS:-60}
+      EMAIL_REQUIRE_CONFIG_ON_STARTUP: ${EMAIL_REQUIRE_CONFIG_ON_STARTUP:-0}
+      PARITYGATE_BOOTSTRAP_ADMIN_EMAIL: ${PARITYGATE_BOOTSTRAP_ADMIN_EMAIL:-admin@example.com}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # Fail-closed by default in containerised Compose until an isolated execution
+      # runner host (Docker runner or bwrap) is provisioned; see README Deployment.
+      PARITYGATE_SANDBOX: ${PARITYGATE_SANDBOX:-none}
+      PARITYGATE_ALLOW_UNSANDBOXED_EXECUTION: '0'
+    volumes:
+      - paritydata:/data
+    ports:
+      - '8787:8787'
+    healthcheck:
+      test: ['CMD-SHELL', 'node -e "fetch(\"http://127.0.0.1:8787/api/health/ready\").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"']
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+volumes:
+  pgdata:
+  paritydata:
